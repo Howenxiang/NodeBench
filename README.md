@@ -4,6 +4,8 @@
 
 **Windows x64 · v1.7 · by HWX.**
 
+![NodeBench 多订阅测速界面，使用演示数据](docs/preview.png)
+
 ## 功能
 
 - 点击「＋」逐行添加订阅，支持多行粘贴、拖入文件和自定义名称。不同订阅的同名节点分别统计。
@@ -40,6 +42,25 @@ scripts\build.bat
 3. 切换「测速结果」和「出口 IP」查看详情。CSV 包含所有已有结果。
 
 每个节点使用单连接下载，首字节耗时包含连接建立时间。多路测速共享本机带宽。默认每个节点最多读取 32 MiB 测速正文，实际流量还包括握手、选站、缓冲和重试。动态出口或分流可能让 Ping0 和测速站看到不同的 IP。
+
+## 开发与验证
+
+| 路径 | 内容 |
+| --- | --- |
+| [src/main.py](src/main.py) | Windows 桌面应用入口 |
+| [src/nodebench/](src/nodebench/) | 主窗口、控件、订阅管理和测速引擎 |
+| [src/nodebench/assets/](src/nodebench/assets/) | 窗口图标和控件图形 |
+| [scripts/](scripts/) | Mihomo 下载校验、Windows 打包 |
+| [tests/](tests/) | 无需真实订阅的离线回归测试 |
+| [licenses/](licenses/) | 第三方许可证 |
+
+安装依赖后，在项目根目录运行测试。
+
+~~~powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+~~~
+
+[版本记录](docs/CHANGELOG.md) · [维护说明](docs/CONTRIBUTING.md)
 
 ## 隐私与依赖
 

@@ -1,0 +1,13 @@
+*.exe
+*.zip
+*.spec
+*.csv
+*.yaml
+*.yml
+*.ini
+*.log
+.env*
+.venv/
+__pycache__/
+build/
+dist/

@@ -4,7 +4,9 @@
 
 **Windows x64 · v1.7 · by HWX.**
 
-![NodeBench 多订阅测速界面，使用演示数据](docs/preview.png)
+![NodeBench 实际运行界面](docs/preview.png)
+
+截图来自 NodeBench v1.7 实际运行。三行结果分别使用 Cloudflare、Speedtest.net 和 Netflix FAST.com，在同一台电脑上通过 Mihomo 直连测速。每次只测一行，底部进度显示最后一次任务。
 
 ## 功能
 

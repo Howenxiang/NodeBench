@@ -438,15 +438,20 @@ class Window(QWidget):
         self.insertFeeds(target, paths)
 
     def fitRows(self):
-        self.area.setFixedHeight(
-            min(
-                len(self.entries),
-                3 if self.height() >= 795 else 2 if self.height() >= 720 else 1,
-            )
-            * 43
-            - 6
-        )
-        self.sheet.setMinimumHeight(len(self.entries) * 43 - 6)
+        # Commit the viewport and parent card geometry in the same layout pass.
+        count = len(self.entries)
+        gap = self.fields.spacing()
+        row_height = self.entries[0][0].height()
+        step = row_height + gap
+        visible = min(count, 3 if self.height() >= 795 else 2)
+        self.sheet.setFixedHeight(count * step - gap)
+        self.area.setFixedHeight(visible * step - gap)
+        self.area.verticalScrollBar().setSingleStep(step)
+        self.feedsBox.layout().invalidate()
+        self.feedsBox.setFixedHeight(self.feedsBox.layout().sizeHint().height())
+        self.layout().activate()
+        self.feedsBox.layout().activate()
+        self.fields.activate()
         self.feedcount.setText(
             f"已选 {sum(x[1].isChecked() for x in self.entries)} / {len(self.entries)}"
         )
@@ -455,6 +460,13 @@ class Window(QWidget):
         super().resizeEvent(event)
         if getattr(self, "entries", None):
             self.fitRows()
+            for index, entry in enumerate(self.entries):
+                if entry[0].isAncestorOf(self.focusWidget()):
+                    bar = self.area.verticalScrollBar()
+                    top = index * (entry[0].height() + self.fields.spacing())
+                    bottom = top + entry[0].height() - self.area.viewport().height()
+                    bar.setValue(max(bottom, min(top, bar.value())))
+                    break
 
     def addFeed(self, tag="", uri="", on=True):
         frame = add(self.fields, QWidget())
@@ -487,6 +499,7 @@ class Window(QWidget):
         remove.setToolTip("删除这一行")
         entry = (frame, check, title, address, state)
         self.entries.append(entry)
+        frame.show()
 
         def changed():
             state.setText("待解析" if check.isChecked() else "未启用")
@@ -502,6 +515,7 @@ class Window(QWidget):
         check.toggled.connect(changed)
         self.fitRows()
         address.setFocus()
+        self.area.verticalScrollBar().setValue(self.area.verticalScrollBar().maximum())
         QTimer.singleShot(
             0,
             lambda: (

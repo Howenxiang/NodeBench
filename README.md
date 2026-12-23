@@ -18,11 +18,11 @@
 ~~~powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe get_mihomo.py
-.\.venv\Scripts\python.exe app.py
+.\.venv\Scripts\python.exe scripts/get_mihomo.py
+.\.venv\Scripts\python.exe src/main.py
 ~~~
 
-下载脚本从 [Mihomo 官方发布页](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) 获取 Windows amd64 compatible 版，校验压缩包 SHA-256 后写入 mihomo.exe。已有同名文件时会停止，保留原文件。
+下载脚本从 [Mihomo 官方发布页](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.35) 获取 Windows amd64 compatible 版，校验压缩包 SHA-256 后写入 src/nodebench/mihomo.exe。已有同名文件时会停止，保留原文件。
 
 ## 打包
 
@@ -30,7 +30,7 @@ python -m venv .venv
 
 ~~~bat
 call .venv\Scripts\activate.bat
-build.bat
+scripts\build.bat
 ~~~
 
 ## 使用说明
@@ -45,4 +45,4 @@ build.bat
 
 订阅链接在界面中明文显示。默认不保存订阅，勾选「记住订阅」并解析后使用 Windows 当前用户凭据加密保存。分享截图或 CSV 前请检查订阅凭据、节点名和出口 IP。
 
-NodeBench 使用 Python、PySide6 和 Requests，打包使用 PyInstaller。Mihomo 为独立运行的第三方内核，仓库未包含其可执行文件。参见 [Mihomo 源码](https://github.com/MetaCubeX/mihomo/tree/v1.19.35) 和 [Mihomo 许可证](LICENSE-mihomo.txt)。
+NodeBench 使用 Python、PySide6 和 Requests，打包使用 PyInstaller。Mihomo 为独立运行的第三方内核，仓库未包含其可执行文件。参见 [Mihomo 源码](https://github.com/MetaCubeX/mihomo/tree/v1.19.35) 和 [Mihomo 许可证](licenses/Mihomo-GPL-3.0.txt)。

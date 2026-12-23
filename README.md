@@ -2,9 +2,9 @@
 
 基于 Mihomo 的订阅节点测速与出口 IP 检测工具。
 
-**Windows x64 · v1.7 · by HWX.**
+**Windows x64 · v1.7.1 · by HWX.**
 
-![NodeBench 多订阅测速界面](docs/preview.png)
+![NodeBench 多订阅测速界面](docs/nodebench-1.7.1.png)
 
 截图使用两条示例订阅和六个虚拟节点，测速数据仅用于展示界面。
 
